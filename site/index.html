@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הסוכן שלי</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+      color: #1c3228;
+      background: #f6f3e9;
+      line-height: 1.6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+
+    main {
+      inline-size: min(100% - 2rem, 62rem);
+      margin-inline: auto;
+      padding-block: clamp(1rem, 5vw, 4rem) 3rem;
+    }
+
+    h1, h2, h3, p { margin-block-start: 0; }
+
+    .profile {
+      padding: clamp(1.5rem, 5vw, 4rem);
+      border-radius: 1.5rem;
+      color: #fff9eb;
+      background: #173a2d;
+    }
+
+    .profile h1 {
+      margin-block-end: .35rem;
+      font-size: clamp(2.75rem, 9vw, 5.25rem);
+      line-height: 1.05;
+    }
+
+    .field { color: #ffdb9b; font-weight: 650; }
+    .summary { max-inline-size: 36rem; margin-block-end: 0; }
+
+    section { margin-block-start: clamp(1.75rem, 5vw, 3rem); }
+    h2 { margin-block-end: .75rem; font-size: clamp(1.5rem, 4vw, 2rem); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: .8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      padding: 1.15rem;
+      border: 1px solid #dedbcd;
+      border-radius: 1rem;
+      background: #fffdf7;
+    }
+
+    .card h3 { margin-block-end: .2rem; font-size: 1.14rem; }
+    .card p { margin-block-end: 0; color: #43564b; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="profile">
+      <h1>הסוכן שלי</h1>
+      <p class="field"><bdi>Yonti</bdi> · פיתוח תוכנה ובינה מלאכותית</p>
+      <p class="summary">הסוכן יעזור לי להפוך דרישות מתרגילי תכנות למשימות קטנות, לבדוק את הפתרון ולתעד מה עשיתי.</p>
+    </header>
+
+    <section aria-labelledby="tools-heading">
+      <h2 id="tools-heading">שלושה כלים לסוכן</h2>
+      <ul class="cards">
+        <li class="card">
+          <h3>חיפוש בתיעוד</h3>
+          <p>מוצא הוראות ודוגמאות במקורות הרשמיים של כלי הפיתוח.</p>
+        </li>
+        <li class="card">
+          <h3>הרצת בדיקות</h3>
+          <p>מריץ את הקוד בסביבה מקומית ומציג את תוצאות הבדיקות.</p>
+        </li>
+        <li class="card">
+          <h3>מעקב אחר משימות</h3>
+          <p>מנהל רשימת דרישות ובדיקות לקראת ההגשה.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
