@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local tunnel demo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, "Segoe UI", sans-serif;
+      background: #173a2d;
+      color: #fff9eb;
+    }
+
+    body { margin: 0; }
+
+    main {
+      width: min(100% - 2rem, 40rem);
+      margin-inline: auto;
+      padding-block: clamp(3rem, 12vw, 9rem);
+    }
+
+    h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 9vw, 4rem); line-height: 1.12; }
+    time { color: #ffdb9b; font-size: clamp(1.5rem, 6vw, 2.5rem); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You are now inside my laptop</h1>
+    <p>Current time on your device</p>
+    <time id="clock"></time>
+  </main>
+  <script>
+    const clock = document.querySelector('#clock');
+    const formatTime = new Intl.DateTimeFormat(undefined, { timeStyle: 'medium' });
+
+    function updateClock() {
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = formatTime.format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
