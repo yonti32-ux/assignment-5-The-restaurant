@@ -6,8 +6,8 @@ A Hebrew agent card and restaurant menu backed by a Cloudflare Worker. A separat
 
 | Component | URL |
 | --- | --- |
-| Public agent card and menu | Pending Cloudflare deployment |
-| Chef API Worker | Pending Cloudflare deployment |
+| Public agent card and menu | [agent-card-yonti.yonti32.workers.dev](https://agent-card-yonti.yonti32.workers.dev/) |
+| Chef API Worker | [chef-kitchen.yonti32.workers.dev](https://chef-kitchen.yonti32.workers.dev/?dish=1) |
 
 Keep both deployments live for grading. See [the request diagram](diagram.md) for how the browser reaches the chef API.
 
@@ -33,6 +33,8 @@ cloudflared tunnel --url http://127.0.0.1:8080
 
 On your phone over cellular, open the generated `trycloudflare.com` URL with `/hello.html` appended and take a screenshot. Stop `cloudflared` with Ctrl+C, reload the same URL, and capture the unavailable page. Record the tunnel URL and test time here after the run. [Cloudflare Quick Tunnel guide](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 
+The local page passed its loopback check. Both the default tunnel transport and HTTP/2 timed out on outbound port 7844 on the test network. The next attempt needs a connection that can reach Cloudflare on that port, such as the phone hotspot suggested in the slides. [Cloudflare tunnel troubleshooting](https://developers.cloudflare.com/tunnel/troubleshooting/)
+
 I would never expose my home directory through a tunnel because it could contain credentials and private files.
 
 ## Issue and fix
@@ -41,9 +43,11 @@ On this Windows machine, `py -3 --version` reported `No installed Python found!`
 
 ## Screenshot evidence
 
-Add the five real captures to `screens/` and embed them here after the public checks.
+The chef Worker response below was captured from its live URL. The site and tunnel captures from the phone are pending.
 
-Local Chromium checks passed at 320 × 568 and 390 × 844 in portrait and 844 × 390 in landscape. The checks covered horizontal overflow, touch target size, all three menu answers across different HTTP origins, a failed API request, and the clock. The evidence below comes from the live deployments and the phone test.
+![Live chef Worker response for dish 1](screens/02-worker-json.png)
+
+Local Chromium checks passed at 320 × 568 and 390 × 844 in portrait and 844 × 390 in landscape. The checks covered horizontal overflow, touch target size, all three menu answers across different HTTP origins, a failed API request, and the clock. All three buttons also returned their expected answers in the live deployment.
 
 | Filename | What to capture |
 | --- | --- |
