@@ -1,0 +1,9 @@
+cloudflared.exe
+.env
+.env.*
+*.log
+.venv/
+__pycache__/
+/.wrangler/
+/demo/
+/L09-PLAN.md
