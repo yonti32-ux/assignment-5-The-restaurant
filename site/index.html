@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chef-api-url" content="">
   <title>הסוכן שלי</title>
   <style>
     :root {
@@ -61,6 +62,33 @@
 
     .card h3 { margin-block-end: .2rem; font-size: 1.14rem; }
     .card p { margin-block-end: 0; color: #43564b; }
+
+    .menu-note { margin-block-end: .9rem; color: #43564b; }
+
+    .dish-button {
+      display: block;
+      min-block-size: 2.75rem;
+      margin-block-start: .8rem;
+      padding: .45rem 1rem;
+      border: 1px solid #895625;
+      border-radius: .6rem;
+      color: #562e0b;
+      background: #ffebcb;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .dish-button:hover:not(:disabled) { background: #ffdda9; }
+    .dish-button:focus-visible { outline: 3px solid #226049; outline-offset: 3px; }
+    .dish-button:disabled { cursor: wait; }
+
+    .dish-answer {
+      min-block-size: 1.6em;
+      margin-block-start: .65rem;
+    }
+
+    .card .dish-answer[data-state="error"] { color: #8a2d20; }
   </style>
 </head>
 <body>
@@ -88,6 +116,66 @@
         </li>
       </ul>
     </section>
+
+    <section aria-labelledby="menu-heading">
+      <h2 id="menu-heading">התפריט</h2>
+      <p class="menu-note">תפריט הדגמה עם נתונים לדוגמה.</p>
+      <ul class="cards">
+        <li class="card">
+          <h3 id="carrot-cake">עוגת גזר</h3>
+          <button class="dish-button" id="ask-1" type="button" data-dish="1" aria-labelledby="ask-1 carrot-cake">יש בזה אגוזים?</button>
+          <p class="dish-answer" role="status"></p>
+        </li>
+        <li class="card">
+          <h3 id="vegetable-salad">סלט ירקות</h3>
+          <button class="dish-button" id="ask-2" type="button" data-dish="2" aria-labelledby="ask-2 vegetable-salad">יש בזה אגוזים?</button>
+          <p class="dish-answer" role="status"></p>
+        </li>
+        <li class="card">
+          <h3 id="oat-cookies">עוגיות שיבולת שועל</h3>
+          <button class="dish-button" id="ask-3" type="button" data-dish="3" aria-labelledby="ask-3 oat-cookies">יש בזה אגוזים?</button>
+          <p class="dish-answer" role="status"></p>
+        </li>
+      </ul>
+    </section>
   </main>
+  <script>
+    const chefApiUrl = document.querySelector('meta[name="chef-api-url"]').content;
+
+    for (const button of document.querySelectorAll('.dish-button')) {
+      const answer = button.nextElementSibling;
+
+      button.addEventListener('click', async () => {
+        if (!chefApiUrl) {
+          answer.dataset.state = 'error';
+          answer.textContent = 'המטבח עדיין לא מחובר.';
+          return;
+        }
+
+        button.disabled = true;
+        delete answer.dataset.state;
+        answer.textContent = 'שואלים את השף…';
+
+        try {
+          const url = new URL(chefApiUrl);
+          url.searchParams.set('dish', button.dataset.dish);
+          const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+          if (!response.ok) throw new Error(`Chef API returned ${response.status}`);
+
+          const result = await response.json();
+          if (typeof result.answer !== 'string' || result.answer.trim() === '') {
+            throw new Error('Chef API did not return an answer');
+          }
+
+          answer.textContent = result.answer;
+        } catch {
+          answer.dataset.state = 'error';
+          answer.textContent = 'לא הצלחנו לקבל תשובה מהמטבח. נסו שוב.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
 </body>
 </html>
