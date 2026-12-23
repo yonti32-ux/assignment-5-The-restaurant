@@ -35,7 +35,7 @@ On your phone over cellular, open the generated `trycloudflare.com` URL with `/h
 
 The local page passed its loopback check. On the original network, the default tunnel transport and HTTP/2 both timed out on outbound port 7844. Switching the laptop to a phone hotspot allowed `cloudflared` to register over QUIC. [Cloudflare tunnel troubleshooting](https://developers.cloudflare.com/tunnel/troubleshooting/)
 
-During the first hotspot check, the temporary hostname returned `NXDOMAIN` on the phone and from two public DNS resolvers while the tunnel was open. Cloudflare has acknowledged delays publishing new Quick Tunnel hostnames. The before-and-after captures are pending a reachable hostname. [Cloudflare Quick Tunnel DNS issue](https://github.com/cloudflare/cloudflared/issues/1835)
+During the first hotspot check, the temporary hostname returned `NXDOMAIN` on the phone and from two public DNS resolvers while the tunnel was open. A second tunnel registered successfully and was stopped after the monitoring window without a reachable public URL. The before-and-after captures are pending. [Cloudflare Quick Tunnel DNS issue](https://github.com/cloudflare/cloudflared/issues/1835)
 
 I would never expose my home directory through a tunnel because it could contain credentials and private files.
 
