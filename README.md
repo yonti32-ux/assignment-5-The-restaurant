@@ -1,60 +1,54 @@
-# L09 Class Exercise — The Restaurant
+# L09 · The Restaurant
 
-A Hebrew agent card and restaurant menu backed by a Cloudflare Worker. A separate page demonstrates serving a local file through a Cloudflare Quick Tunnel.
+[Open the Hebrew agent card and menu](https://agent-card-yonti.yonti32.workers.dev/) · [View the chef API response](https://chef-kitchen.yonti32.workers.dev/?dish=1) · [Request diagram](diagram.md) · [AI usage](ai-usage.md)
 
-## Deployment links
+## Try the menu
 
-| Component | URL |
-| --- | --- |
-| Public agent card and menu | [agent-card-yonti.yonti32.workers.dev](https://agent-card-yonti.yonti32.workers.dev/) |
-| Chef API Worker | [chef-kitchen.yonti32.workers.dev](https://chef-kitchen.yonti32.workers.dev/?dish=1) |
+Scroll to **התפריט** and select **יש בזה אגוזים?** beside any dish. The browser requests that dish from the chef Worker and displays its Hebrew answer next to the button. The menu uses fictional ingredients for this exercise.
 
-Keep both deployments live for grading. See [the request diagram](diagram.md) for how the browser reaches the chef API.
+| Dish | API request | Expected result |
+| --- | --- | --- |
+| עוגת גזר | [Dish 1](https://chef-kitchen.yonti32.workers.dev/?dish=1) | Contains walnuts |
+| סלט ירקות | [Dish 2](https://chef-kitchen.yonti32.workers.dev/?dish=2) | Contains no nuts |
+| עוגיות שיבולת שועל | [Dish 3](https://chef-kitchen.yonti32.workers.dev/?dish=3) | Contains hazelnuts |
+| Unknown dish | [Dish 99](https://chef-kitchen.yonti32.workers.dev/?dish=99) | HTTP 404 with a Hebrew error |
 
-## B1–B3 · Publish the site and chef API
+Cloudflare serves [the static page](site/index.html) and [the chef Worker](worker/worker.js) independently. The Worker returns JSON and permits cross-origin reads. Both deployments stay available when the laptop is offline.
 
-1. In Cloudflare **Workers & Pages**, choose **Create application** and upload `site/` as a static site. Open the resulting public URL on your phone over cellular data.
-2. Create a separate Worker from **Hello World**. In **Edit code**, replace the template with [`worker/worker.js`](worker/worker.js) and deploy. Open the Worker URL with `?dish=1` and `?dish=2` to verify the JSON responses and different `nuts` values.
-3. In [`site/index.html`](site/index.html), set the `content` of the `chef-api-url` meta tag to the public base URL of the chef Worker. Upload `site/` again to the same site deployment. On your phone, tap each `יש בזה אגוזים?` button and verify that the answer appears beside the correct dish. [Cloudflare dashboard deployment guide](https://developers.cloudflare.com/workers/get-started/dashboard/)
+## Tunnel
 
-## B4 · Tunnel
+On 26 December 2026 at 13:55 UTC, Cloudflare registered the temporary address `https://represented-uni-doug-metabolism.trycloudflare.com/hello.html`. An HTTPS request returned HTTP 200 and the contents of [the local clock page](local/hello.html). JavaScript displays the time on the visiting device.
 
-From the repository root, start the local server in a PowerShell terminal:
+I would never expose my home directory through a tunnel because it contains private files and may contain credentials.
+
+### Reproduce the test
+
+From the repository root, serve the dedicated folder on loopback. With Python 3 installed, run the following in one terminal.
 
 ```powershell
-python3.12.exe -m http.server 8080 --bind 127.0.0.1 --directory local
+python -m http.server 8080 --bind 127.0.0.1 --directory local
 ```
 
-Open `http://127.0.0.1:8080/hello.html` and check the clock. In a second terminal, start the Quick Tunnel:
+Check `http://127.0.0.1:8080/hello.html`, then run the following in another terminal.
 
 ```powershell
 cloudflared tunnel --url http://127.0.0.1:8080
 ```
 
-On your phone over cellular, open the generated `trycloudflare.com` URL with `/hello.html` appended and take a screenshot. Stop `cloudflared` with Ctrl+C, reload the same URL, and capture the unavailable page. Record the tunnel URL and test time here after the run. [Cloudflare Quick Tunnel guide](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+Append `/hello.html` to the new address. Open it on a phone over cellular data, stop the tunnel with Ctrl+C, and refresh the same URL. Each run generates a new address.
 
-The local page passed its loopback check. On the original network, the default tunnel transport and HTTP/2 both timed out on outbound port 7844. Switching the laptop to a phone hotspot allowed `cloudflared` to register over QUIC. [Cloudflare tunnel troubleshooting](https://developers.cloudflare.com/tunnel/troubleshooting/)
+### Issue and fix
 
-During the first hotspot check, the temporary hostname returned `NXDOMAIN` on the phone and from two public DNS resolvers while the tunnel was open. A second tunnel registered successfully and was stopped after the monitoring window without a reachable public URL. The before-and-after captures are pending. [Cloudflare Quick Tunnel DNS issue](https://github.com/cloudflare/cloudflared/issues/1835)
+The first network timed out on outbound port 7844. Switching to a phone hotspot allowed the tunnel to register. One early address still returned `NXDOMAIN` on the phone. On the successful run, Windows blocked the Python executable, so I served only `/hello.html` with Node's built-in HTTP server on the same loopback port and verified the public response before testing on the phone.
 
-I would never expose my home directory through a tunnel because it could contain credentials and private files.
+## Screenshots
 
-## Issue and fix
+### Chef API response
 
-On this Windows machine, `py -3 --version` reported `No installed Python found!`. The installed `python3.12.exe` reported version 3.12.16 and loaded `http.server`, so the local command above uses that executable. On a machine where Python is available as `python`, the same `-m http.server` arguments apply.
+![The deployed chef Worker returns a Hebrew answer and nuts set to true for carrot cake](screens/02-worker-json.png)
 
-## Screenshot evidence
+### Connected menu
 
-The chef Worker response below was captured from its live URL. The site and tunnel captures from the phone are pending.
+The public site returned all three answers in Chrome. The layout also passed narrow-screen checks at 320 and 390 pixels wide.
 
-![Live chef Worker response for dish 1](screens/02-worker-json.png)
-
-Local Chromium checks passed at 320 × 568 and 390 × 844 in portrait and 844 × 390 in landscape. The checks covered horizontal overflow, touch target size, all three menu answers across different HTTP origins, a failed API request, and the clock. All three buttons also returned their expected answers in the live deployment.
-
-| Filename | What to capture |
-| --- | --- |
-| `01-public-site-mobile.png` | The public agent card on the phone |
-| `02-worker-json.png` | The deployed chef Worker's JSON response |
-| `03-nuts-button.png` | The public menu showing the chef's answer after a tap |
-| `04-tunnel-open-mobile.png` | The local page and clock reached from the phone through the tunnel |
-| `05-tunnel-closed-mobile.png` | The same tunnel URL unavailable after shutdown |
+![The three dishes with answers from the live Worker](screens/03-nuts-button.png)
