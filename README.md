@@ -19,6 +19,12 @@ Cloudflare serves [the static page](site/index.html) and [the chef Worker](worke
 
 On 26 December 2026 at 13:55 UTC, Cloudflare registered the temporary address `https://represented-uni-doug-metabolism.trycloudflare.com/hello.html`. An HTTPS request returned HTTP 200 and the contents of [the local clock page](local/hello.html). JavaScript displays the time on the visiting device.
 
+After the phone displayed the clock, the tunnel was stopped at 13:58 UTC. The same address returned HTTP 530 with Cloudflare error 1033. The public menu still returned HTTP 200, and the chef API still answered the salad query.
+
+| Tunnel open · 15:57 local time | Tunnel closed · 15:58 local time |
+| --- | --- |
+| <img src="screens/04-tunnel-open-mobile.jpg" width="270" alt="Clock page open on a phone over 5G"> | <img src="screens/05-tunnel-closed-mobile.jpg" width="270" alt="Cloudflare error 1033 on the same phone after shutdown"> |
+
 I would never expose my home directory through a tunnel because it contains private files and may contain credentials.
 
 ### Reproduce the test
