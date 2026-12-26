@@ -47,7 +47,11 @@ Append `/hello.html` to the new address. Open it on a phone over cellular data, 
 
 The first network timed out on outbound port 7844. Switching to a phone hotspot allowed the tunnel to register. One early address still returned `NXDOMAIN` on the phone. On the successful run, Windows blocked the Python executable, so I served only `/hello.html` with Node's built-in HTTP server on the same loopback port and verified the public response before testing on the phone.
 
-## Screenshots
+## Public site and API screenshots
+
+### Agent card on a phone
+
+<img src="screens/01-public-site-mobile.jpg" width="300" alt="Hebrew agent card and three tools on a phone using 5G">
 
 ### Chef API response
 
