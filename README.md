@@ -32,7 +32,7 @@
 
 ## Try the menu
 
-Scroll to **התפריט** and select **יש בזה אגוזים?** beside any dish. The browser requests that dish from the chef Worker and displays its Hebrew answer next to the button. The menu uses fictional ingredients for this exercise.
+Under **תפריט היום**, select **יש בזה אגוזים?** for any dish. The chef Worker’s answer appears below that button. Select **הסוכן שלי** at the top to jump to the personal agent card and its three tools. All dishes and allergen data are fictional.
 
 | Dish | API request | Expected result |
 | --- | --- | --- |
@@ -42,6 +42,10 @@ Scroll to **התפריט** and select **יש בזה אגוזים?** beside any d
 | Unknown dish | [Dish 99](https://chef-kitchen.yonti32.workers.dev/?dish=99) | HTTP 404 with a Hebrew error |
 
 Cloudflare serves [the static page](site/index.html) and [the chef Worker](worker/worker.js) independently. The Worker returns JSON and permits cross-origin reads. Both deployments stay available when the laptop is offline.
+
+### Check the Worker locally
+
+Run `node --test tests/chef.test.mjs` from the repository root with Node.js 24. The six offline tests check each dish’s name, nut flag and Hebrew answer, missing and unknown dishes, and a request using an unsupported method. Use the live menu above to check the browser connection separately.
 
 ## Tunnel
 
@@ -63,13 +67,19 @@ From the repository root, serve the dedicated folder on loopback. With Python 3 
 python -m http.server 8080 --bind 127.0.0.1 --directory local
 ```
 
+If Python is unavailable, this Node.js alternative serves only the clock page. Run it from the repository root in PowerShell.
+
+```powershell
+node -e "const page = require('node:fs').readFileSync('local/hello.html'); require('node:http').createServer((req, res) => { if (req.url === '/hello.html') res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(page); else res.writeHead(404).end(); }).listen(8080, '127.0.0.1')"
+```
+
 Check `http://127.0.0.1:8080/hello.html`, then run the following in another terminal.
 
 ```powershell
 cloudflared tunnel --url http://127.0.0.1:8080
 ```
 
-Append `/hello.html` to the new address. Open it on a phone over cellular data, stop the tunnel with Ctrl+C, and refresh the same URL. Each run generates a new address.
+Append `/hello.html` to the new address. Open it on a phone over cellular data, stop the tunnel with Ctrl+C, and refresh the same URL. Check that the clock still works on loopback, then stop the local server with Ctrl+C in the first terminal. Each run generates a new address.
 
 ### Issue and fix
 
