@@ -77,9 +77,11 @@ The first network timed out on outbound port 7844. Switching to a phone hotspot 
 
 ## Public site and API screenshots
 
-### Agent card on a phone · original B1 layout
+### Live site on a phone over 5G
 
-<img src="screens/01-public-site-mobile.jpg" width="300" alt="Hebrew agent card and three tools on a phone using 5G">
+| Menu | Personal agent and its three tools |
+| :---: | :---: |
+| <img src="screens/01-public-site-mobile.jpg" width="270" alt="Clementine menu showing the carrot cake and its nut question on a phone"> | <img src="docs/agent-card-mobile.jpg" width="270" alt="Yonti’s Hebrew agent card and three testing tools below the menu"> |
 
 ### Chef API response
 
