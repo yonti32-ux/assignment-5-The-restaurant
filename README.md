@@ -1,6 +1,34 @@
-# L09 · The Restaurant
+# L09 · קלמנטינה
 
 [Open the Hebrew agent card and menu](https://agent-card-yonti.yonti32.workers.dev/) · [View the chef API response](https://chef-kitchen.yonti32.workers.dev/?dish=1) · [Request diagram](diagram.md) · [AI usage](ai-usage.md)
+
+## הסברים, ניתוחים ותובנות
+
+<div dir="rtl">
+
+### מה קורה כשלוחצים על הכפתור?
+
+לדוגמה, בחרתי בסלט הירקות. כשהדף נטען, הדפדפן מקבל את התפריט ואת התמונות בקובץ HTML אחד. לחיצה על ״יש בזה אגוזים?״ שולחת בקשת <code dir="ltr">GET /?dish=2</code> לשרת של השף. השרת מחפש את המנה לפי המספר ומחזיר תשובה בפורמט JSON.
+
+</div>
+
+```json
+{"dish":"סלט ירקות","nuts":false,"answer":"לא — אין בו אגוזים."}
+```
+
+<div dir="rtl">
+
+השרת מרכז את המידע על האגוזים בכל מנה. כך אפשר לעדכן מתכון במקום אחד. מכיוון שלאתר ולשרת יש שמות מתחם שונים, הדפדפן בודק את כותרת ה־CORS בתגובה. בתרגיל הזה המידע ציבורי, ולכן השרת מאפשר לכל אתר לקרוא את התשובה באמצעות <code dir="ltr">Access-Control-Allow-Origin: *</code>.
+
+### איך יודעים שהתשובה שייכת למנה הנכונה?
+
+בקשה למנה 99 החזירה שגיאה 404. לעומת זאת, הבקשה לסלט הצליחה והחזירה ערך שלילי בשדה האגוזים. ההבדל חשוב כי כשאין מידע על מנה, אי אפשר להסיק שאין בה אגוזים. בבדיקה נוספת דימיתי תשובה תקינה מבחינת מבנה הנתונים עם שם מנה שגוי. הדף זיהה את חוסר ההתאמה, הציג הודעת שגיאה ואפשר ניסיון חוזר.
+
+### מה למדתי מסגירת המנהרה?
+
+בניסיון מוקדם הטלפון הציג <code>NXDOMAIN</code> עוד כשהמנהרה הייתה פתוחה. בשלב הזה הדפדפן לא הצליח למצוא את כתובת השרת. לכן בניסוי החוזר וידאתי קודם שדף השעון נפתח בטלפון. לאחר הסגירה התקבלה שגיאה 1033 באותה כתובת. הפעם הבקשה הגיעה ל־Cloudflare, אך החיבור למחשב המקומי כבר נסגר. התפריט ושרת השף המשיכו לעבוד מפני ששניהם פועלים בענן.
+
+</div>
 
 ## Try the menu
 
@@ -49,7 +77,7 @@ The first network timed out on outbound port 7844. Switching to a phone hotspot 
 
 ## Public site and API screenshots
 
-### Agent card on a phone
+### Agent card on a phone · original B1 layout
 
 <img src="screens/01-public-site-mobile.jpg" width="300" alt="Hebrew agent card and three tools on a phone using 5G">
 
